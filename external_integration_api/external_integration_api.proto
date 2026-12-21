@@ -41,21 +41,15 @@ service ExternalIntegrationApi {
   rpc SendToEnettetTenderReceiver(SendToEnettetTenderReceiverRequest) returns (SendToEnettetTenderReceiverReply);
 
   rpc GetServiceHealthStatus(GetHealthStatusRequest) returns (GetHealthStatusReply);
-  rpc GetEstateAddressData(GetEstateAddressDataRequest) returns (GetEstateAddressDataReply);
-  rpc GetDeltaEstateAddressData(GetEstateAddressDataRequest) returns (GetEstateAddressDataReply);
-  rpc GetEstateReferenceData(GetEstateReferenceDataRequest) returns (GetEstateReferenceDataReply);
-  rpc GetGeoDanmarkData(GetGeoDanmarkDataRequest) returns (GetGeoDanmarkDataReply);
-  rpc GetEstateReferencePhotos(GetEstateReferencePhotosRequest) returns (GetEstateReferencePhotosReply);
-  rpc GetEstateReferencePriceHistory(GetEstateReferencePriceHistoryRequest) returns (GetEstateReferencePriceHistoryReply);
-  rpc GetEstateMarketData(GetEstateMarketDataRequest) returns (GetEstateMarketDataReply);
-  rpc GetEstateNearestFeatures(GetEstateNearestFeaturesRequest) returns (GetEstateNearestFeaturesReply);
-  rpc IndexReferenceEstateData(IndexReferenceEstateDataRequest) returns (IndexReferenceEstateDataReply);
+  // GetEstateAddressData, GetDeltaEstateAddressData, GetEstateReferenceData, GetGeoDanmarkData, GetEstateReferencePhotos,
+  // GetEstateReferencePriceHistory, GetEstateMarketData, GetEstateNearestFeatures and IndexReferenceEstateData (process
+  // triggers, replaced by external-platform-api's Temporal workflows) were removed; do not reuse the names for a different call.
   rpc GetReferenceEstateExtendedData(GetReferenceEstateExtendedDataRequest) returns (GetReferenceEstateExtendedDataReply);
   // TriggerGetReferenceEstateExtendedData (bulk extended-data sweep) was removed; do not reuse the name for a different call.
 
   // GetExternalReferenceEstate (single-URL Boligsiden crawl) was removed; do not reuse the name for a different call.
 
-  rpc TriggerAddressIndexing(IndexAddressDataRequest) returns (IndexAddressDataReply);
+  // TriggerAddressIndexing (replaced by the AddressIndexWorkflow) was removed; do not reuse the name for a different call.
 
   rpc GetConsentTemplates(GetConsentTemplatesRequest) returns (GetConsentTemplatesReply);
   rpc SendRequestForConsent(SendRequestForConsentRequest) returns (SendRequestForConsentReply);
@@ -672,103 +666,6 @@ message GetReferenceEstateExtendedDataRequest {
 
 message GetReferenceEstateExtendedDataReply {
    bool success = 1;
-}
-
-message IndexReferenceEstateDataRequest {
-    string executingActorId = 1;
-    repeated string municipalityCodes = 2;
-}
-
-message IndexReferenceEstateDataReply {
-  bool success = 1;
-  google.protobuf.StringValue processId = 2;
-  google.protobuf.StringValue processNamespace = 3;
-}
-
-message IndexAddressDataRequest {
-
-}
-
-message IndexAddressDataReply {
-  bool success = 1;
-}
-
-message GetEstateAddressDataRequest {
-    string executingActorId = 1;
-}
-
-message GetEstateAddressDataReply {
-  bool success = 1;
-  google.protobuf.StringValue processId = 2;
-  google.protobuf.StringValue processNamespace = 3;
-}
-
-message GetEstateReferenceDataRequest {
-    string executingActorId = 1;
-    repeated string municipalityCodes = 2;
-}
-
-message GetEstateReferenceDataReply {
-  bool success = 1;
-  google.protobuf.StringValue processId = 2;
-  google.protobuf.StringValue processNamespace = 3;
-}
-
-message GetGeoDanmarkDataRequest {
-    string executingActorId = 1;
-    // Empty => whatever GeoDanmarkData:Entities is configured to, which defaults to every
-    // published feature type. A non-empty selection overrides that config for this run only.
-    repeated string featureTypes = 2;
-}
-
-message GetGeoDanmarkDataReply {
-  bool success = 1;
-  google.protobuf.StringValue processId = 2;
-  google.protobuf.StringValue processNamespace = 3;
-}
-
-message GetEstateReferencePhotosRequest {
-    string executingActorId = 1;
-    repeated string municipalityCodes = 2;
-}
-
-message GetEstateReferencePhotosReply {
-  bool success = 1;
-  google.protobuf.StringValue processId = 2;
-  google.protobuf.StringValue processNamespace = 3;
-}
-
-message GetEstateReferencePriceHistoryRequest {
-    string executingActorId = 1;
-    repeated string municipalityCodes = 2;
-}
-
-message GetEstateReferencePriceHistoryReply {
-  bool success = 1;
-  google.protobuf.StringValue processId = 2;
-  google.protobuf.StringValue processNamespace = 3;
-}
-
-// The run is national by design: reconciliation is only correct over a complete result set, so there is
-// deliberately no municipality selector here.
-message GetEstateMarketDataRequest {
-    string executingActorId = 1;
-}
-
-message GetEstateMarketDataReply {
-  bool success = 1;
-  google.protobuf.StringValue processId = 2;
-  google.protobuf.StringValue processNamespace = 3;
-}
-
-message GetEstateNearestFeaturesRequest {
-    string executingActorId = 1;
-    repeated string municipalityCodes = 2;
-}
-message GetEstateNearestFeaturesReply {
-  bool success = 1;
-  google.protobuf.StringValue processId = 2;
-  google.protobuf.StringValue processNamespace = 3;
 }
 
 message GetHealthStatusRequest {
